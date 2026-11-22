@@ -518,7 +518,17 @@ export interface Translations {
     moderationBody: string
     moderationNote: string
     errorTitle: string
+    /** Причина неизвестна. ⚠️ Про интернет здесь НЕ говорится — см. `errorNetwork`. */
     errorBody: string
+    /** Человек выходил из приложения, пока наносился водяной знак. */
+    errorLeftApp: string
+    errorSignedOut: string
+    errorPhoto: string
+    errorNetwork: string
+    /** Отказ базы: правила или App Check. Снаружи они неотличимы. */
+    errorRights: string
+    /** `Код ошибки: {code}` — его человек называет по телефону. */
+    errorCode: string
     errorNote: string
     retry: string
     supportTitle: string
