@@ -627,7 +627,8 @@
         "cancellationApproved": "Ləğv təsdiqləndi",
         "cancellationRejected": "Ləğv rədd edildi",
         "listingRejected": "Elan təsdiqlənmədi",
-        "invoiceSent": "Hesab göndərildi"
+        "invoiceSent": "Hesab göndərildi",
+        "newUser": "Yeni istifadəçi qeydiyyatdan keçdi"
       }
     },
     "filters": {
@@ -715,6 +716,8 @@
       "searchPeople": "Ad, e-poçt və ya telefon",
       "peopleNoneBlocked": "Hazırda heç kim bloklanmayıb",
       "loadFailed": "Bölmə yüklənmədi",
+      "emailUnverifiedBadge": "E-poçt təsdiqlənməyib",
+      "emailCheckFailed": "E-poçt yoxlanışı yüklənmədi",
       "revenueTab": "Ödənişlər",
       "revenueTotal": "Ay üzrə cəmi",
       "revenuePurchases": "alış",

@@ -10,7 +10,7 @@
  * Cancellation*) используются, их не трогать.
  */
 
-export type NotificationType = 'booking' | 'bookingApproved' | 'bookingRejected' | 'comment' | 'favorite' | 'reply' | 'premium' | 'commentReport' | 'rating' | 'cancellationRequest' | 'cancellationApproved' | 'cancellationRejected' | 'listingRejected' | 'invoiceSent'
+export type NotificationType = 'booking' | 'bookingApproved' | 'bookingRejected' | 'comment' | 'favorite' | 'reply' | 'premium' | 'commentReport' | 'rating' | 'cancellationRequest' | 'cancellationApproved' | 'cancellationRejected' | 'listingRejected' | 'invoiceSent' | 'newUser'
 
 export interface Notification {
   id: string
@@ -32,6 +32,16 @@ export interface Notification {
   relatedId?: string // propertyId, commentId, etc.
   relatedUserId?: string
   relatedUserName?: string
+  /**
+   * Почта и телефон того, о КОМ уведомление.
+   *
+   * ⚠️ Несёт их только `newUser` — сообщение модератору о новой регистрации.
+   * Отдельными полями, а не `bookerEmail`/`bookerPhone`: те принадлежат гостю
+   * брони, и класть в них человека, который ничего не бронировал, значило бы
+   * соврать про содержимое документа. Разбор полей по видам — ниже.
+   */
+  relatedUserEmail?: string
+  relatedUserPhone?: string
   actionUrl?: string
 
   /**
@@ -53,6 +63,8 @@ export interface Notification {
    * - `rating` — propertyId, raterName, ratingValue
    * - `commentReport` — propertyId, commentId; ⚠️ `relatedId` здесь НЕ
    *   объявление, а комментарий, и вести по нему на объявление нельзя
+   * - `newUser` — relatedUserId/Name/Email/Phone; ⚠️ объявления у него НЕТ
+   *   вовсе: человек только что зарегистрировался и ещё ничего не подал
    *
    * ⚠️ Названия объявления у `booking` НЕТ — только `propertyId`. Чтобы
    * показать название, его берут из своих объявлений по этому идентификатору.

@@ -627,7 +627,8 @@
         "cancellationApproved": "Отмена подтверждена",
         "cancellationRejected": "Отмена отклонена",
         "listingRejected": "Объявление не одобрено",
-        "invoiceSent": "Счёт отправлен"
+        "invoiceSent": "Счёт отправлен",
+        "newUser": "Новый пользователь"
       }
     },
     "filters": {
@@ -715,6 +716,8 @@
       "searchPeople": "Имя, почта или телефон",
       "peopleNoneBlocked": "Сейчас никто не заблокирован",
       "loadFailed": "Не удалось загрузить раздел",
+      "emailUnverifiedBadge": "Почта не подтверждена",
+      "emailCheckFailed": "Проверка почты не загрузилась",
       "revenueTab": "Оплаты",
       "revenueTotal": "Всего за месяц",
       "revenuePurchases": "покупок",

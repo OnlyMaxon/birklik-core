@@ -627,7 +627,8 @@
         "cancellationApproved": "Cancellation approved",
         "cancellationRejected": "Cancellation rejected",
         "listingRejected": "Listing not approved",
-        "invoiceSent": "Invoice sent"
+        "invoiceSent": "Invoice sent",
+        "newUser": "New user registered"
       }
     },
     "filters": {
@@ -715,6 +716,8 @@
       "searchPeople": "Name, e-mail or phone",
       "peopleNoneBlocked": "Nobody is blocked right now",
       "loadFailed": "Could not load this section",
+      "emailUnverifiedBadge": "Email not verified",
+      "emailCheckFailed": "Email check did not load",
       "revenueTab": "Payments",
       "revenueTotal": "Total for the month",
       "revenuePurchases": "purchases",
