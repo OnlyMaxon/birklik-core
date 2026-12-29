@@ -78,6 +78,15 @@ export interface Translations {
     bookingSent: string
     bookingError: string
     bookingConflict: string
+    /**
+     * Отказы брони, появившиеся 27.12.2026 вместе с переездом на сервер.
+     * Отдельными текстами, а не одним общим: человек должен понимать, что
+     * поправить — срок, даты или ждать ответа владельца.
+     */
+    bookingTooLong: string
+    bookingPastDates: string
+    bookingNotAvailable: string
+    bookingTooManyPending: string
     bookingConflictInfo: string
     errorSignInBook: string
     errorSelectDates: string
@@ -582,6 +591,19 @@ export interface Translations {
      * в полосе кабинета (`blocked`), а это — текст всплывающего сообщения.
      */
     blocked: string
+    /**
+     * Отзывы упёрлись в предел. Два отдельных текста, а не один общий: «у
+     * объявления кончилось место» и «вы уже написали достаточно» — это разные
+     * вещи для человека, и второе он может исправить сам.
+     *
+     * Предел существует не против спама, а против предела Firestore в 1 МиБ:
+     * отзывы лежат массивом внутри объявления, и переполненный документ
+     * перестаёт принимать записи вообще — вплоть до выдачи оплаченного тарифа.
+     */
+    commentsFull: string
+    commentLimitUser: string
+    /** Отказ без известной причины. Лучше, чем молча не сработавшая кнопка. */
+    commentFailed: string
     addressForSearch: string
     addressNotFound: string
     invalidCoordinates: string
@@ -1108,6 +1130,26 @@ export interface Translations {
     newBooking: string
     newComment: string
     createdFailed: string
+    /**
+     * Почему снимок не приняли. Три отдельных ключа, а не один общий: человек
+     * должен узнать ПРИЧИНУ — формат, вес или имя файла. Общее «не удалось
+     * создать объявление» 22.12.2026 отправило человека на двадцать попыток
+     * подряд, потому что он не знал, что отвергнут HEIC с айфона.
+     * `{files}` подставляется перечнем имён: негодных файлов бывает сразу много.
+     */
+    photoRejectedType: string
+    photoRejectedSize: string
+    photoRejectedName: string
+    /**
+     * «Поле не заполнено» С НАЗВАНИЕМ поля. `{field}` подставляется подписью.
+     *
+     * ⚠️ Отдельно от `required`, и не ради красоты. Голое «Tələb olunur» на
+     * правке объявления в приложении означало «что-то не заполнено, догадайся
+     * что»: модератор видел его на пятимесячном объявлении, у которого не было
+     * поля `minGuests` — его завели позже, — и не мог сохранить НИЧЕГО, даже
+     * не трогая это поле. Найдено владельцем 29.12.2026 на сборке 1.0.18.
+     */
+    requiredField: string
     updateFailed: string
     locationSearchError: string
     addressNotFound: string

@@ -99,10 +99,9 @@ export const BOOST_PACKAGES: readonly BoostPackage[] = [1, 3, 5, 10]
  */
 export const BOOST_PRICES: Record<BoostPackage, number> = {1: 2, 3: 5, 5: 8, 10: 15}
 
-/** Цена пакета, или `undefined` у неизвестного числа подъёмов. */
-export function boostPrice(count: number): number | undefined {
-  return isBoostPackage(count) ? BOOST_PRICES[count] : undefined
-}
+// boostPrice удалена 29.12.2026 (пункт 42 аудита). Проверено по ОБОИМ
+// потребителям и по прогонам: не звали нигде. Цену пакета берут прямо из
+// `BOOST_PRICES`, а проверку числа делает `isBoostPackage` — обе рядом.
 
 /**
  * Проверка числа на принадлежность пакетам.
@@ -114,3 +113,37 @@ export function boostPrice(count: number): number | undefined {
 export function isBoostPackage(value: unknown): value is BoostPackage {
   return value === 1 || value === 3 || value === 5 || value === 10
 }
+
+/**
+ * Недельная и месячная цена по суточной.
+ *
+ * ⚠️ Множители были задвоены В ПЯТИ МЕСТАХ: дважды на сайте (редактор кабинета
+ * и редактор модератора) и трижды в приложении (подача, правка владельцем,
+ * правка модератором). В ядре их не было вовсе. Пункт 33 аудита 2026-12-24.
+ *
+ * ⚠️ И они УЖЕ расходились: в приложении стояло 7 и 30 вместо 6 и 24, так что
+ * одни и те же сутки давали разную недельную цену в зависимости от того, с
+ * сайта подано объявление или с телефона.
+ *
+ * Шесть, а не семь: неделя со скидкой в одни сутки — это цена площадки, а не
+ * арифметика. Двадцать четыре, а не тридцать: месяц со скидкой в шесть суток.
+ */
+export function pricesFromDaily(daily: number): {
+  daily: number
+  weekly: number
+  monthly: number
+  currency: string
+} {
+  return {
+    daily,
+    weekly: daily * WEEKLY_MULTIPLIER,
+    monthly: daily * MONTHLY_MULTIPLIER,
+    currency: TIER_CURRENCY
+  }
+}
+
+/** Суток в «неделе» прейскуранта. Разбор — в шапке `pricesFromDaily`. */
+const WEEKLY_MULTIPLIER = 6
+
+/** Суток в «месяце» прейскуранта. */
+const MONTHLY_MULTIPLIER = 24

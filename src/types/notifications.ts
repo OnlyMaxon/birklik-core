@@ -10,7 +10,7 @@
  * Cancellation*) используются, их не трогать.
  */
 
-export type NotificationType = 'booking' | 'bookingApproved' | 'bookingRejected' | 'comment' | 'favorite' | 'reply' | 'premium' | 'commentReport' | 'rating' | 'cancellationRequest' | 'cancellationApproved' | 'cancellationRejected' | 'listingRejected' | 'invoiceSent' | 'newUser'
+export type NotificationType = 'booking' | 'bookingApproved' | 'bookingRejected' | 'comment' | 'favorite' | 'reply' | 'premium' | 'commentReport' | 'rating' | 'cancellationRequest' | 'cancellationApproved' | 'cancellationRejected' | 'listingRejected' | 'listingPending' | 'invoiceSent' | 'newUser'
 
 export interface Notification {
   id: string

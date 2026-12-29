@@ -13,6 +13,7 @@
     "./utils/validators": "./src/utils/validators.ts",
     "./messages/*": "./src/messages/*",
     "./utils/display": "./src/utils/display.ts",
+    "./utils/localized": "./src/utils/localized.ts",
     "./utils/auth-errors": "./src/utils/auth-errors.ts",
     "./utils/basemap": "./src/utils/basemap.ts",
     "./utils/images": "./src/utils/images.ts",
